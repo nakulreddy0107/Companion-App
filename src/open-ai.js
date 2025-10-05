@@ -2,10 +2,13 @@ import { ChatOpenAI, OpenAI } from "@langchain/openai";
 import prompt from "./prompt.js";
 import fs from "node:fs";
 import say from "say";
+import 'dotenv/config'
 const model = new ChatOpenAI({
-    apiKey: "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",
-    maxTokens: 1000,
+    apiKey: process.env.OpenAI_API_KEY,
+    maxTokens:1000
 });
+
+
 
 function speakText(text) {
   say.speak(text)
